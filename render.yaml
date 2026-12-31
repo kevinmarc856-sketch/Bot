@@ -1,0 +1,25 @@
+services:
+  - type: worker
+    name: channel-manager-telegram
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: WA_ACCESS_TOKEN
+        sync: false
+      - key: WA_PHONE_NUMBER_ID
+        sync: false
+      - key: CHANNEL_URL
+        sync: false
+      - key: WA_TEMPLATE_NAME
+        value: channel_invitation
+      - key: WA_TEMPLATE_LANGUAGE
+        value: fr
+      - key: WA_API_VERSION
+        value: v23.0
+      - key: DATABASE_PATH
+        value: data/clients.db
